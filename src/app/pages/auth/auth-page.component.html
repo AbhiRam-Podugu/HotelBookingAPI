@@ -1,0 +1,41 @@
+<section class="auth-shell">
+  <div class="auth-card">
+    <h1>Hotel Access</h1>
+    <p class="sub">Sign in or create an account to book your stay.</p>
+
+    <div class="mode-toggle">
+      <button type="button" [class.active]="mode() === 'login'" (click)="setMode('login')">Login</button>
+      <button type="button" [class.active]="mode() === 'register'" (click)="setMode('register')">Register</button>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <label>
+        <span>Email</span>
+        <input type="email" formControlName="email" placeholder="you@example.com" />
+      </label>
+      @if (form.controls.email.touched && form.controls.email.invalid) {
+        <small class="error">A valid email is required.</small>
+      }
+
+      <label>
+        <span>Password</span>
+        <input type="password" formControlName="password" placeholder="Min 6 characters" />
+      </label>
+      @if (form.controls.password.touched && form.controls.password.invalid) {
+        <small class="error">Password must be at least 6 characters.</small>
+      }
+
+      <button type="submit" [disabled]="loading()">
+        {{ loading() ? 'Please wait...' : (mode() === 'login' ? 'Login' : 'Register and Login') }}
+      </button>
+    </form>
+
+    @if (message()) {
+      <p class="ok">{{ message() }}</p>
+    }
+
+    @if (error()) {
+      <p class="error block">{{ error() }}</p>
+    }
+  </div>
+</section>

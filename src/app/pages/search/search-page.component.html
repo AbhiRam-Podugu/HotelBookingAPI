@@ -1,0 +1,43 @@
+<section class="panel">
+  <h1>Smart Search</h1>
+  <form [formGroup]="searchForm" (ngSubmit)="search()" class="search-form">
+    <input type="text" formControlName="location" placeholder="City (e.g. Hyderabad)" />
+    <input type="number" formControlName="minPrice" placeholder="Min price" />
+    <input type="number" formControlName="maxPrice" placeholder="Max price" />
+    <input type="number" formControlName="pageSize" min="1" max="50" placeholder="Page size" />
+    <button type="submit">Search</button>
+  </form>
+
+  @if (loading()) {
+    <p>Loading...</p>
+  }
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  <div class="results">
+    @for (room of results(); track room.roomId) {
+      <article>
+        <h3>{{ room.hotelName }} - {{ room.roomType }}</h3>
+        <p>{{ room.location }} | {{ room.price | currency:'INR':'symbol':'1.0-0' }}</p>
+        <p>Amenities: {{ room.amenities.join(', ') || 'None' }}</p>
+        <button type="button" (click)="pickRoom(room.roomId)">Select room</button>
+      </article>
+    }
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Book Selected Room</h2>
+  <form [formGroup]="bookingForm" (ngSubmit)="createBooking()" class="book-form">
+    <input type="number" formControlName="roomId" readonly />
+    <input type="date" formControlName="checkIn" [min]="today" />
+    <input type="date" formControlName="checkOut" [min]="today" />
+    <button type="submit">Book room</button>
+  </form>
+
+  @if (bookingMessage()) {
+    <p class="ok">{{ bookingMessage() }}</p>
+  }
+</section>

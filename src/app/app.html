@@ -1,0 +1,30 @@
+<div class="grain"></div>
+<header class="topbar">
+  <a routerLink="/" class="brand">StayMint</a>
+
+  <nav>
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+    <a routerLink="/search" routerLinkActive="active">Search</a>
+
+    @if (auth.isAuthenticated()) {
+      <a routerLink="/my-bookings" routerLinkActive="active">My Bookings</a>
+    }
+
+    @if (auth.isAdmin()) {
+      <a routerLink="/admin" routerLinkActive="active">Admin</a>
+    }
+  </nav>
+
+  <div class="account">
+    @if (!auth.isAuthenticated()) {
+      <a routerLink="/auth" class="cta">Login</a>
+    } @else {
+      <span>{{ auth.user()?.email }}</span>
+      <button type="button" (click)="logout()">Logout</button>
+    }
+  </div>
+</header>
+
+<main class="content-wrap">
+  <router-outlet></router-outlet>
+</main>

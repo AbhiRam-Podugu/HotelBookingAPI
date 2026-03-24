@@ -1,0 +1,92 @@
+<section class="shell">
+  <h1>Admin Console</h1>
+
+  @if (message()) {
+    <p class="ok">{{ message() }}</p>
+  }
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  <div class="grid">
+    <article class="panel">
+      <h2>Hotels</h2>
+      <form [formGroup]="hotelForm" (ngSubmit)="saveHotel()" class="form-stack">
+        <input type="number" formControlName="id" placeholder="Hotel ID for update (optional)" />
+        <input type="text" formControlName="name" placeholder="Hotel name" />
+        <input type="text" formControlName="location" placeholder="Location" />
+        <button type="submit">Save hotel</button>
+      </form>
+
+      <ul>
+        @for (hotel of hotels(); track hotel.id) {
+          <li>
+            <span>#{{ hotel.id }} {{ hotel.name }} ({{ hotel.location }})</span>
+            <div class="actions">
+              <button type="button" (click)="editHotel(hotel)">Edit</button>
+              <button type="button" class="danger" (click)="deleteHotel(hotel.id)">Delete</button>
+            </div>
+          </li>
+        }
+      </ul>
+    </article>
+
+    <article class="panel">
+      <h2>Amenities</h2>
+      <form [formGroup]="amenityForm" (ngSubmit)="saveAmenity()" class="form-stack">
+        <input type="number" formControlName="id" placeholder="Amenity ID for update (optional)" />
+        <input type="text" formControlName="name" placeholder="Amenity name" />
+        <button type="submit">Save amenity</button>
+      </form>
+
+      <ul>
+        @for (amenity of amenities(); track amenity.id) {
+          <li>
+            <span>#{{ amenity.id }} {{ amenity.name }}</span>
+            <div class="actions">
+              <button type="button" (click)="editAmenity(amenity)">Edit</button>
+              <button type="button" class="danger" (click)="deleteAmenity(amenity.id)">Delete</button>
+            </div>
+          </li>
+        }
+      </ul>
+    </article>
+  </div>
+
+  <article class="panel room-panel">
+    <h2>Rooms</h2>
+    <p class="hint">Amenity IDs are comma-separated values like: 1,2,4</p>
+
+    <div class="room-grid">
+      <form [formGroup]="roomCreateForm" (ngSubmit)="createRoom()" class="form-stack">
+        <h3>Create</h3>
+        <input type="number" formControlName="hotelId" placeholder="Hotel ID" />
+        <input type="text" formControlName="type" placeholder="Room type" />
+        <input type="number" formControlName="price" placeholder="Price" />
+        <input type="text" formControlName="amenityIds" placeholder="Amenity IDs" />
+        <button type="submit">Create room</button>
+      </form>
+
+      <form [formGroup]="roomUpdateForm" (ngSubmit)="updateRoom()" class="form-stack">
+        <h3>Update</h3>
+        <input type="number" formControlName="id" placeholder="Room ID" />
+        <input type="text" formControlName="type" placeholder="Room type" />
+        <input type="number" formControlName="price" placeholder="Price" />
+        <input type="text" formControlName="amenityIds" placeholder="Amenity IDs" />
+        <button type="submit">Update room</button>
+      </form>
+
+      <form [formGroup]="roomDeleteForm" (ngSubmit)="deleteRoom()" class="form-stack">
+        <h3>Delete</h3>
+        <input type="number" formControlName="id" placeholder="Room ID" />
+        <button type="submit" class="danger">Delete room</button>
+      </form>
+    </div>
+
+    <ul>
+      @for (room of rooms(); track room.id) {
+        <li>#{{ room.id }} {{ room.type }} | Hotel #{{ room.hotelId }} | {{ room.price | currency:'INR':'symbol':'1.0-0' }}</li>
+      }
+    </ul>
+  </article>
+</section>

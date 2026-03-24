@@ -1,0 +1,87 @@
+.auth-shell {
+  min-height: 72vh;
+  display: grid;
+  place-items: center;
+}
+
+.auth-card {
+  width: min(92vw, 460px);
+  padding: 2rem;
+  background: linear-gradient(150deg, #f8f6f0, #e8f5ea);
+  border: 1px solid #d5d8ce;
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(12, 44, 30, 0.12);
+
+  h1 {
+    margin: 0;
+    font-family: 'Fraunces', serif;
+    font-size: 2rem;
+  }
+
+  .sub {
+    margin: 0.35rem 0 1.1rem;
+    color: #4d5d54;
+  }
+}
+
+.mode-toggle {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 1.2rem;
+
+  button {
+    flex: 1;
+    padding: 0.65rem;
+    border-radius: 999px;
+    border: 1px solid #b2b9ab;
+    background: #fff;
+    cursor: pointer;
+  }
+
+  .active {
+    background: #1b3b2a;
+    color: #fff;
+    border-color: #1b3b2a;
+  }
+}
+
+label {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: 0.7rem;
+
+  span {
+    font-size: 0.85rem;
+    color: #405147;
+  }
+
+  input {
+    border: 1px solid #bcc9b7;
+    border-radius: 10px;
+    padding: 0.7rem 0.8rem;
+  }
+}
+
+button[type='submit'] {
+  width: 100%;
+  margin-top: 0.5rem;
+  border: 0;
+  border-radius: 12px;
+  padding: 0.75rem;
+  background: #cd6133;
+  color: #fff;
+  font-weight: 700;
+}
+
+.ok {
+  color: #0f7a34;
+  margin-top: 0.8rem;
+}
+
+.error {
+  color: #9b1d20;
+}
+
+.block {
+  margin-top: 0.8rem;
+}

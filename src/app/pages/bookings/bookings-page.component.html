@@ -1,0 +1,22 @@
+<section class="panel">
+  <h1>My Bookings</h1>
+
+  @if (loading()) {
+    <p>Loading...</p>
+  }
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  <div class="list">
+    @for (booking of bookings(); track booking.bookingId) {
+      <article>
+        <h3>{{ booking.hotelName }} - {{ booking.roomType }}</h3>
+        <p>{{ booking.checkIn | date:'mediumDate' }} to {{ booking.checkOut | date:'mediumDate' }}</p>
+        <p>{{ booking.price | currency:'INR':'symbol':'1.0-0' }}</p>
+        <button type="button" (click)="cancel(booking.bookingId)">Cancel Booking</button>
+      </article>
+    }
+  </div>
+</section>

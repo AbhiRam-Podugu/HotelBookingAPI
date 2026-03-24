@@ -1,0 +1,43 @@
+.panel {
+  background: #ffffffd4;
+  border: 1px solid #cad7c4;
+  border-radius: 16px;
+  padding: 1rem;
+}
+
+h1 {
+  margin-top: 0;
+  font-family: 'Fraunces', serif;
+}
+
+.list {
+  display: grid;
+  gap: 0.8rem;
+
+  article {
+    border: 1px solid #d2ddd1;
+    border-radius: 12px;
+    padding: 0.8rem;
+
+    h3 {
+      margin: 0;
+    }
+
+    p {
+      margin: 0.3rem 0;
+    }
+
+    button {
+      margin-top: 0.4rem;
+      border: 0;
+      border-radius: 8px;
+      padding: 0.55rem 0.8rem;
+      background: #9b1d20;
+      color: #fff;
+    }
+  }
+}
+
+.error {
+  color: #9b1d20;
+}

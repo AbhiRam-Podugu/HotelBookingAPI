@@ -1,0 +1,75 @@
+.panel {
+  background: #ffffffd4;
+  border: 1px solid #cad7c4;
+  border-radius: 16px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+h1 {
+  font-family: 'Fraunces', serif;
+}
+
+.search-form,
+.book-form {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.65rem;
+
+  input,
+  button {
+    border-radius: 10px;
+    border: 1px solid #b6c4af;
+    padding: 0.62rem;
+  }
+
+  button {
+    border: 0;
+    background: #1b3b2a;
+    color: #fff;
+    font-weight: 600;
+  }
+}
+
+.results {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.75rem;
+
+  article {
+    border: 1px solid #d2ddd1;
+    border-radius: 12px;
+    padding: 0.75rem;
+
+    h3 {
+      margin: 0;
+    }
+
+    p {
+      margin: 0.35rem 0;
+    }
+
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 0.55rem 0.8rem;
+      background: #cd6133;
+      color: #fff;
+    }
+  }
+}
+
+.ok {
+  color: #147739;
+}
+
+.error {
+  color: #9b1d20;
+}
+
+@media (max-width: 900px) {
+  .search-form,
+  .book-form {
+    grid-template-columns: 1fr;
+  }
+}

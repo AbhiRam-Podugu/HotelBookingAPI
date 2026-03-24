@@ -1,0 +1,72 @@
+<section class="hero">
+  <h1>Find your next stay</h1>
+  <p>Choose a hotel, inspect rooms and reserve instantly.</p>
+</section>
+
+<section class="grid">
+  <article class="panel hotels">
+    <h2>Hotels</h2>
+    @if (loadingHotels()) {
+      <p>Loading hotels...</p>
+    } @else {
+      <ul>
+        @for (hotel of hotels(); track hotel.id) {
+          <li>
+            <button type="button" (click)="selectHotel(hotel)" [class.active]="selectedHotel()?.id === hotel.id">
+              <span>{{ hotel.name }}</span>
+              <small>{{ hotel.location }}</small>
+            </button>
+          </li>
+        }
+      </ul>
+    }
+  </article>
+
+  <article class="panel rooms">
+    <h2>Rooms @if (selectedHotel()) { <span>- {{ selectedHotel()!.name }}</span> }</h2>
+
+    @if (!selectedHotel()) {
+      <p>Select a hotel to view rooms.</p>
+    } @else if (loadingRooms()) {
+      <p>Loading rooms...</p>
+    } @else {
+      <div class="room-list">
+        @for (room of rooms(); track room.id) {
+          <div class="room-card">
+            <div>
+              <h3>{{ room.type }}</h3>
+              <p class="price">{{ room.price | currency:'INR':'symbol':'1.0-0' }}</p>
+              <p>Amenities: {{ room.amenities.join(', ') || 'None' }}</p>
+            </div>
+            <button type="button" (click)="startBooking(room.id)">Book this room</button>
+          </div>
+        }
+      </div>
+    }
+  </article>
+</section>
+
+@if (selectedRoomId()) {
+  <section class="panel booking">
+    <h2>Book room #{{ selectedRoomId() }}</h2>
+    <form [formGroup]="bookingForm" (ngSubmit)="submitBooking()">
+      <label>
+        <span>Check-in</span>
+        <input type="date" [min]="today" formControlName="checkIn" />
+      </label>
+      <label>
+        <span>Check-out</span>
+        <input type="date" [min]="today" formControlName="checkOut" />
+      </label>
+      <button type="submit">Confirm booking</button>
+    </form>
+
+    @if (bookingMessage()) {
+      <p class="ok">{{ bookingMessage() }}</p>
+    }
+
+    @if (bookingError()) {
+      <p class="error">{{ bookingError() }}</p>
+    }
+  </section>
+}

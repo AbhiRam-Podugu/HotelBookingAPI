@@ -1,0 +1,142 @@
+.hero {
+  padding: 1rem 0 1.5rem;
+
+  h1 {
+    margin: 0;
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+  }
+
+  p {
+    margin: 0.4rem 0 0;
+    color: #3b4a42;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 1rem;
+}
+
+.panel {
+  background: #ffffffcf;
+  border: 1px solid #cad7c4;
+  border-radius: 18px;
+  padding: 1rem;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.hotels button {
+  width: 100%;
+  border: 1px solid #bed0b5;
+  background: #f8fdf7;
+  border-radius: 12px;
+  text-align: left;
+  padding: 0.7rem 0.8rem;
+  display: grid;
+  cursor: pointer;
+
+  small {
+    color: #5a675f;
+  }
+}
+
+.hotels .active {
+  background: #1b3b2a;
+  color: #fff;
+
+  small {
+    color: #d0dfd1;
+  }
+}
+
+.room-list {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.room-card {
+  border: 1px solid #d2ddd1;
+  border-radius: 12px;
+  padding: 0.8rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+
+  h3 {
+    margin: 0 0 0.4rem;
+  }
+
+  .price {
+    margin: 0 0 0.5rem;
+    color: #af4e22;
+    font-weight: 700;
+  }
+
+  button {
+    align-self: center;
+    border: 0;
+    border-radius: 10px;
+    background: #cd6133;
+    color: #fff;
+    padding: 0.65rem 0.85rem;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+}
+
+.booking {
+  margin-top: 1rem;
+
+  form {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 0.7rem;
+    align-items: end;
+  }
+
+  label {
+    display: grid;
+    gap: 0.3rem;
+  }
+
+  input {
+    border: 1px solid #bed0b5;
+    border-radius: 10px;
+    padding: 0.6rem;
+  }
+
+  button {
+    border: 0;
+    border-radius: 10px;
+    padding: 0.66rem 1rem;
+    background: #1b3b2a;
+    color: #fff;
+  }
+}
+
+.ok {
+  color: #147739;
+}
+
+.error {
+  color: #9b1d20;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .booking form {
+    grid-template-columns: 1fr;
+  }
+}
